@@ -1,0 +1,132 @@
+import java.util.Scanner;
+
+public class RestockQueue {
+    RestockRequest front = null;
+    RestockRequest rear = null;
+
+    public void enqueue(String reqId, String code, String name, String supplier, int qty) {
+        RestockRequest newNode = new RestockRequest(reqId, code, name, supplier, qty);
+
+        if (rear == null) {
+            front = newNode;
+            rear = newNode;
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+        }
+        System.out.println("-> Restock Request [" + reqId + "] for " + name + " (+" + qty + " units) added to queue.");
+    }
+
+    public void dequeue(String[] codes, String[] names, int[] stocks) {
+        if (front == null) {
+            System.out.println("-> Queue is empty! No pending restock requests to process.");
+            return;
+        }
+
+        RestockRequest processed = front;
+        front = front.next;
+
+        if (front == null) {
+            rear = null;
+        }
+
+        for (int i = 0; i < codes.length; i++) {
+            if (codes[i].equalsIgnoreCase(processed.itemCode)) {
+                stocks[i] += processed.quantityToAdd;
+                System.out.println("-> Processed Request [" + processed.requestId + "] from " + processed.supplierName);
+                System.out.println("   Item: " + processed.itemName + " | Added: +" + processed.quantityToAdd + " | Updated Stock: " + stocks[i]);
+                return;
+            }
+        }
+        System.out.println("-> Request [" + processed.requestId + "] removed, but Item Code was not found in grocery inventory.");
+    }
+
+    public void displayPending() {
+        if (front == null) {
+            System.out.println("-> No pending restock requests in the queue.");
+            return;
+        }
+
+        System.out.println("\n--- PENDING RESTOCK REQUESTS (OLDEST TO NEWEST) ---");
+        System.out.printf("%-10s %-10s %-22s %-18s %-10s\n", "Req ID", "Code", "Grocery Item", "Supplier", "Add Qty");
+        RestockRequest current = front;
+        while (current != null) {
+            System.out.printf("%-10s %-10s %-22s %-18s %-10d\n",
+                    current.requestId, current.itemCode, current.itemName, current.supplierName, current.quantityToAdd);
+            current = current.next;
+        }
+    }
+
+    public static void displayLowStock(String[] codes, String[] names, String[] categories, int[] stocks) {
+        System.out.println("\n--- LOW-STOCK GROCERY ITEMS (BELOW 10 UNITS) ---");
+        System.out.printf("%-10s %-22s %-15s %-10s\n", "Code", "Item Name", "Category", "Stock");
+        boolean found = false;
+        for (int i = 0; i < codes.length; i++) {
+            if (stocks[i] < 10) {
+                System.out.printf("%-10s %-22s %-15s %-10d\n", codes[i], names[i], categories[i], stocks[i]);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("All grocery items have sufficient stock.");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        RestockQueue restockQueue = new RestockQueue();
+
+        String[] itemCodes = {"GRC1", "GRC2", "GRC3", "GRC4", "GRC5"};
+        String[] itemNames = {"Fresh Milk 1L", "Jasmine Rice 5kg", "Grade A Eggs (30s)", "Cooking Oil 2kg", "White Bread"};
+        String[] itemCategories = {"Dairy", "Grains", "Dairy & Eggs", "Pantry", "Bakery"};
+        int[] itemStocks = {4, 18, 3, 12, 6};
+
+        int choice;
+        do {
+            System.out.println("\n=== GROCERY INVENTORY: RESTOCK MANAGEMENT ===");
+            System.out.println("1. Display Low-Stock Grocery Items");
+            System.out.println("2. Create & Enqueue Restock Request");
+            System.out.println("3. Process Oldest Restock Request (Dequeue)");
+            System.out.println("4. Display Pending Restock Requests");
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            if (choice == 1) {
+                displayLowStock(itemCodes, itemNames, itemCategories, itemStocks);
+            } else if (choice == 2) {
+                System.out.print("Enter Request ID (e.g., REQ01): ");
+                String reqId = scanner.nextLine();
+                System.out.print("Enter Grocery Item Code (e.g., GRC1): ");
+                String code = scanner.nextLine().toUpperCase();
+
+                String name = null;
+                for (int i = 0; i < itemCodes.length; i++) {
+                    if (itemCodes[i].equalsIgnoreCase(code)) {
+                        name = itemNames[i];
+                        break;
+                    }
+                }
+
+                if (name == null) {
+                    System.out.println("Invalid Grocery Item Code!");
+                } else {
+                    System.out.print("Enter Supplier Name: ");
+                    String supplier = scanner.nextLine();
+                    System.out.print("Enter Quantity to Restock: ");
+                    int qty = scanner.nextInt();
+                    scanner.nextLine();
+                    restockQueue.enqueue(reqId, code, name, supplier, qty);
+                }
+            } else if (choice == 3) {
+                restockQueue.dequeue(itemCodes, itemNames, itemStocks);
+            } else if (choice == 4) {
+                restockQueue.displayPending();
+            }
+        } while (choice != 0);
+
+        System.out.println("Exiting Restock Management...");
+        scanner.close();
+    }
+}
