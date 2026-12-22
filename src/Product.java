@@ -22,5 +22,6 @@ public class Product {
 	this.supplierName = supplierName;
 	this.next = null;
 }
+}
 
 
