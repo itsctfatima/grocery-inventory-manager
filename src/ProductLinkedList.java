@@ -150,8 +150,8 @@ public class ProductLinkedList {
 
 	// Layout header so that all keluar sama
 	public static void printHeader() {
-		System.out.printf("%-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
-		System.out.println("-------------------------------------------------------------------------------------------------------");
+		System.out.printf("\n %-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
+		System.out.println("-------------------------------------------------------------------------------------------------------\n");
 	}
 
 	//print all so that semua keluar 

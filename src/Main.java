@@ -62,6 +62,8 @@ public class Main {
                     break;
 
                 case 3:
+
+                    displayProducts();
                     System.out.print("Target ID: ");
                     String uid = input.nextLine();
                     System.out.print("New Name: ");
@@ -78,6 +80,8 @@ public class Main {
                     break;
 
                 case 4:
+
+                    displayProducts();
                     System.out.print("Target ID to delete: ");
                     String did = input.nextLine();
                     boolean deleted = inventory.deleteProduct(did);
