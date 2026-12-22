@@ -38,9 +38,6 @@ public class Main {
    			 continue;
 		}
 
-           
-           
-
             switch (choice) {
                 case 1:
                     System.out.print("ID: ");
