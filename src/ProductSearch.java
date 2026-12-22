@@ -30,7 +30,7 @@ public class ProductSearch {
         }
         Product curr = head;
         while (curr != null) {
-            if (curr.productName != null && curr.productName.trim().euqalsIgnoreCase(target)) {
+            if (curr.productName != null && curr.productName.trim().equalsIgnoreCase(target)) {
                 return curr;
             }
             curr = curr.next;

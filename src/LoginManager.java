@@ -8,7 +8,7 @@ public class LoginManager {
     static String[] roles = {"Store Manager", "Product Staff", "Stock Staff", "Restock Staff", "Inventory Analyst"};
 
     public static String authenticate(Scanner sc) {
-        System.out.println("==========================================");
+        System.out.println("\n==========================================");
         System.out.println("        GROCERY INVENTORY MANAGER");
         System.out.println("               STAFF LOGIN");
         System.out.println("==========================================");
@@ -31,7 +31,7 @@ public class LoginManager {
            
             for (int i = 0; i < users.length; i++) {
                 if (users[i].equalsIgnoreCase(u) && pass[i].equals(p)) {
-                    System.out.println("\nLogin successful!");
+                    System.out.println("\n\nLogin successful!");
                     System.out.println("Welcome, " + users[i] + " (" + roles[i] + ")");
                     return users[i] + " (" + roles[i] + ")";
                 }

@@ -33,13 +33,13 @@ public class Main {
 
            	try {
     			choice = Integer.parseInt(input.nextLine().trim());
-		} catch (NumberFormatException e) { // kalau dai type abc ke apa ke
+		} catch (NumberFormatException e) { // kalau dia type abc ke apa ke
    		 System.out.println("Invalid input.");
    			 continue;
 		}
 
-            choice = input.nextInt();
-            input.nextLine(); // buang newline
+           
+           
 
             switch (choice) {
                 case 1:

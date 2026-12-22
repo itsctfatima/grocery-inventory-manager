@@ -18,7 +18,7 @@ public class ProductLinkedList {
 	}
 
 	//1. Add product at the end of the list (AFTER SUCCESS)
-	public boolean addProduct(product p){
+	public boolean addProduct(Product p){
 		if (p == null){
 			return false;
 		}
@@ -39,7 +39,7 @@ public class ProductLinkedList {
 		}
 
 		//kalau jumpa duplicate id, retun false!!!!
-		if (findByID(p.productID) != null){
+		if (findById(p.productID) != null){
 			return false;
 		}
 		
@@ -104,19 +104,19 @@ public class ProductLinkedList {
 		target.productName = name.trim();
 		target.category = category.trim();
 		target.price = price;
-		target.supplierName = supplierName.trim();
+		target.supplierName = supplier.trim();
 		return true;
 
 	}
 
 
 	//padam node based on id
-	public boolean deletProduct(String id) {
+	public boolean deleteProduct(String id) {
 		if (isBlank(id) || head == null) {
 			return false;
 		}
 
-		String targetId = id.trim():
+		String targetId = id.trim();
 
 		//case: nod yang nak dipadam tu adalah head
 		if (head.productID.equalsIgnoreCase(targetId)){
@@ -150,8 +150,8 @@ public class ProductLinkedList {
 
 	// Layout header so that all keluar sama
 	public static void printHeader() {
-		System.out.printf(%-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
-		System.out.println("-------------------------------------------------------------------------------------------------------")
+		System.out.printf("%-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
+		System.out.println("-------------------------------------------------------------------------------------------------------");
 	}
 
 	//print all so that semua keluar 
@@ -166,6 +166,6 @@ public class ProductLinkedList {
 	
 	//to check if string null or ada space je
 	private boolean isBlank(String value){
-		return value = null || value.trim().isEmpty();
+		return value == null || value.trim().isEmpty();
 	}
 }
