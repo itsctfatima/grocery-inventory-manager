@@ -4,18 +4,21 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Locale;
 
+//manage stock transaction using stack
 public class StockManager {
     private final ProductLinkedList inventory;
     private final StockStack stack;
     private long nextID = 1;
+    //we set the date format and will reject invalid dates
     static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT). withResolverStyle(ResolverStyle.STRICT);
-    
+
+    //create inventory and stack
     public StockManager(ProductLinkedList inventory, StockStack stack){
         this.inventory = inventory;
         this.stack= stack;
     }
     
-    //both of this op need real product positive quantity and valid date
+    //validate
     private Product checkInput(String id, int qty, String date){
         if (id == null || id.trim().isEmpty() || qty <= 0 || date == null){
             return null;
@@ -30,14 +33,15 @@ public class StockManager {
         return inventory.findById(id.trim());
     }
     
-    //save the ori quantity before changing the product
+    //record transaction before updating stock quantity
     private void recordTransaction(Product p, String type, int qty, String date) {
         String code = String.format(Locale.ROOT, "T%03d", nextID);
         StockTransaction transaction = new StockTransaction(code, p, type, qty, p.stockQuantity, date);
         stack.push(transaction);
         nextID++;
     }
-    
+
+    //increase product stock quantiti
     public boolean stockIn(String id, int qty, String date){
         Product p = checkInput(id, qty, date);
         if (p == null){
@@ -53,7 +57,8 @@ public class StockManager {
         p.stockQuantity = p.stockQuantity + qty;
         return true;
     }
-    
+
+    //decrease product stock quantity
     public boolean stockOut(String id, int qty, String date){
         Product p = checkInput(id, qty, date);
         
@@ -65,7 +70,8 @@ public class StockManager {
         p.stockQuantity = p.stockQuantity -qty;
         return true;
     }
-    
+
+    //undo the latest manual stock transaction
     public boolean undoTransaction(){
         StockTransaction latest = stack.peek();
         if (latest == null){
@@ -90,7 +96,7 @@ public class StockManager {
             return false;
         }
        
-        //if fail the undo, so the history will not change
+        //remove transactiion only after successfull undo
         stack.pop();
         return true;
     }
