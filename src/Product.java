@@ -13,8 +13,8 @@ public class Product {
 	Product next;	
 
 //Constructor
-	public Product(String productId, String productName, String category, double price, int stockQuantity, String supplierName) {
-	this.productID = productId;
+	public Product(String productID, String productName, String category, double price, int stockQuantity, String supplierName) {
+	this.productID = productID;
 	this.productName = productName;
 	this.category = category;
 	this.price = price;
