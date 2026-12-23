@@ -28,7 +28,7 @@ public class Main {
             System.out.println("[6] Sort products (Name / Quantity)");
             System.out.println("[7] Inventory summary");
             System.out.println("[0] Exit");
-	    System.out.println("\n=== GROCERY INVENTORY MANAGER ===");
+	    System.out.println("====================================");
             System.out.print("Choice: ");
 
            	try {
@@ -40,7 +40,8 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.print("ID: ");
+		    inventory.displayProducts();
+                    System.out.print("\nID: ");
                     String id = input.nextLine();
                     System.out.print("Name: ");
                     String name = input.nextLine();
@@ -63,8 +64,8 @@ public class Main {
 
                 case 3:
 
-                    displayProducts();
-                    System.out.print("Target ID: ");
+                    inventory.displayProducts();
+                    System.out.print("\nTarget ID: ");
                     String uid = input.nextLine();
                     System.out.print("New Name: ");
                     String uname = input.nextLine();
@@ -81,8 +82,8 @@ public class Main {
 
                 case 4:
 
-                    displayProducts();
-                    System.out.print("Target ID to delete: ");
+                    inventory.displayProducts();
+                    System.out.print("\nTarget ID to delete: ");
                     String did = input.nextLine();
                     boolean deleted = inventory.deleteProduct(did);
                     System.out.println(deleted ? "Deleted." : "Delete failed.");
@@ -120,7 +121,7 @@ public class Main {
                     break;
 
                 case 0:
-                    System.out.println("Exiting...");
+                    System.out.println("\nExiting...");
                     break;
 
                 default:

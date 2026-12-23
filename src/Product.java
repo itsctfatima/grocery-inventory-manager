@@ -1,5 +1,5 @@
 //declare class Product
-public class Product { 
+ public class Product { 
 	
 	//declare VARIABLE dalam class product bro
 	String productID; 
