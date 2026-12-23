@@ -14,7 +14,7 @@ public class Product {
 
 //Constructor
 	public Product(String productId, String productName, String category, double price, int stockQuantity, String supplierName) {
-	this.productID = productid;
+	this.productID = productId;
 	this.productName = productName;
 	this.category = category;
 	this.price = price;
