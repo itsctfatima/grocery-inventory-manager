@@ -1,15 +1,16 @@
 public class StockStack {
     private StockTransaction top;
-    
+
+    //create an empty stack
     public StockStack(){
         top = null;
     }
-    
+    //checking
     public boolean isEmpty(){
         return top == null;
     }
     
-    //push node above the previus top. LIFO
+    //push a new transaction to the stack
     public void push(StockTransaction t){
         if (t == null){
             return;
@@ -21,7 +22,8 @@ public class StockStack {
     public StockTransaction peek() {
         return top;
     }
-    
+
+    //remove and return the latest transaction
     public StockTransaction pop() {
         if (isEmpty()){
             return null;
@@ -31,6 +33,7 @@ public class StockStack {
         removed.next = null;
         return removed;
     }
+    //checkig
     public boolean hasTransaction(Product p){
         StockTransaction current = top;
         while (current != null) {
@@ -41,7 +44,8 @@ public class StockStack {
         }
         return false;
     }
-    
+
+    //display
     public void displayHistory() {
         if (isEmpty()) {
             System.out.println("No manual transaction to undo");
@@ -56,7 +60,7 @@ public class StockStack {
             
             int after;
             
-            //calculate stock after calc
+            //calculate stock qty after transaction
             if (current.transactionType.equals("IN")){
                 after = current.previousStock + current.quantity;
             }else{
