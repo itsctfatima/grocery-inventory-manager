@@ -10,7 +10,7 @@ public class StockManager {
     private final StockStack stack;
     private long nextID = 1;
     //we set the date format and will reject invalid dates
-    static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT). withResolverStyle(ResolverStyle.STRICT);
+    static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d/M/uuuu", Locale.ROOT). withResolverStyle(ResolverStyle.STRICT);
 
     //create inventory and stack
     public StockManager(ProductLinkedList inventory, StockStack stack){

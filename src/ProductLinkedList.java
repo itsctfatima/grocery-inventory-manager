@@ -109,49 +109,47 @@ public class ProductLinkedList {
 
 	}
 
-
+        
 	//padam node based on id
 	public boolean deleteProduct(String id) {
-		if (isBlank(id) || head == null) {
-			return false;
-		}
+    		if (isBlank(id) || head == null) {
+       	 		return false;
+    		}
 
-		String targetId = id.trim();
+    	String targetId = id.trim();
 
-		//case: nod yang nak dipadam tu adalah head
-		if (head.productID.equalsIgnoreCase(targetId)){
-			head = head.next; // tukar head kepada next node
-		}
-		
-		Product prev = head;
-		Product current = head.next;
-		while (current != null) {
-			if (current.productID.equalsIgnoreCase(targetId)) {
-				prev.next = current.next;
-				return true;
-			}
+    		// Case: nod yang nak dipadam ialah head
+    		if (head.productID != null && head.productID.equalsIgnoreCase(targetId)) {
+        		head = head.next;
+        		return true;
+    		}
 
-		prev = current;
-		current = current.next;
-		}
-		
-		return false; // id not found
+    	Product prev = head;
+    	Product current = head.next;
+    	while (current != null) {
+        	if (current.productID != null && current.productID.equalsIgnoreCase(targetId)) {
+            		prev.next = current.next;
+            	return true;
+        	}
+        	prev = current;
+        	current = current.next;
+    	}
+
+    		return false; // id not found
 	}
 
-
-	// cari product dengan reuse method from Syawal
+        // cari product dengan reuse method ProductSearch
 	public Product findById(String id) {
 		if (isBlank(id) || head == null) {
 			return null;
 		}
 		return ProductSearch.searchById(head, id.trim());
 	}
-
-
+        
 	// Layout header so that all keluar sama
 	public static void printHeader() {
 		System.out.printf("\n %-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
-		System.out.println("-------------------------------------------------------------------------------------------------------\n");
+					System.out.println("-------------------------------------------------------------------------------------------------------\n");
 	}
 
 	//print all so that semua keluar 

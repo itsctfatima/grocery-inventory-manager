@@ -95,13 +95,19 @@ public class RestockQueue {
     }
 
     public boolean hasPendingRequest(String productID) {
-        RestockRequest current = front;
-        while (current != null) {
-            if (current.product.productID.equalsIgnoreCase(productID)) {
-                return true;
-            }
-            current = current.next;
-        }
+    if (productID == null || productID.trim().isEmpty()) {
         return false;
     }
+
+    String target = productID.trim();
+    RestockRequest current = front;
+    while (current != null) {
+        if (current.product != null && current.product.productID != null
+                && current.product.productID.equalsIgnoreCase(target)) {
+            return true;
+        }
+        current = current.next;
+    }
+    return false;
+}
 }

@@ -60,7 +60,7 @@ public class InventorySummary {
     System.out.println("Out of Stock         : " + oos);
     System.out.println("--------------------------------------------");
     System.out.printf("Most Expensive        : %s (RM %.2f)%n", maxP.productName, maxP.price);
-    System.out.printf("cheapest              : %s (RM %.2f)%n", minP.productName, minP.price);
+    System.out.printf("Cheapest              : %s (RM %.2f)%n", minP.productName, minP.price);
     System.out.println("Highest Stock         : " + maxQty.productName + " (" + maxQty.stockQuantity + ")");
     System.out.println("Lowest Stock          : " + minQty.productName + " (" + minQty.stockQuantity + ")");
     System.out.println("============================================");
