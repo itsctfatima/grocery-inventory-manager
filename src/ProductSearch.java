@@ -21,7 +21,7 @@ public class ProductSearch {
         }
         return null; //return null kalau tkde matching product ID
     }
-    
+    //cari first product by product name guna linear search (case insensitive)
     public static Product searchByName(Product head, String name) {
         if (head == null || name == null) {
             return null;
@@ -30,6 +30,7 @@ public class ProductSearch {
         if (target.isEmpty()) {
             return null;
         }
+        //traverse linked list sequentially until jumpe nama yang matching
         Product curr = head;
         while (curr != null) {
             if (curr.productName != null && curr.productName.trim().equalsIgnoreCase(target)) {
@@ -37,6 +38,6 @@ public class ProductSearch {
             }
             curr = curr.next;
         }
-        return null;
+        return null; //return null kalau tkde nama yang matching
     }
 }
