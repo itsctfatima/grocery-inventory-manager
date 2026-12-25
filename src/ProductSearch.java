@@ -1,15 +1,17 @@
 public class ProductSearch {
-    
+
+    //cari product by product ID guna linear search (case insensitive)
     public static Product searchById(Product head, String id) {
-        if (head == null || id == null) {
+         //list atau search input yang kosong akan auto reject
+        if (head == null || id == null) { 
             return null;
         }
-        
+        //reject ID kosong
         String target = id.trim();
         if (target.isEmpty()) {
             return null;
         }
-        
+        //traverse linked list from head until jumpe ID yang matching
         Product curr = head;
         while (curr != null) {
             if (curr.productID != null && curr.productID.trim().equalsIgnoreCase(target)){
@@ -17,7 +19,7 @@ public class ProductSearch {
             }
             curr = curr.next;
         }
-        return null;
+        return null; //return null kalau tkde matching product ID
     }
     
     public static Product searchByName(Product head, String name) {
