@@ -1,3 +1,4 @@
+
 public class StockStack {
     private StockTransaction top;
 
@@ -47,37 +48,39 @@ public class StockStack {
 
     //display
     public void displayHistory() {
-        if (isEmpty()) {
-            System.out.println("No manual transaction to undo");
-            return;
-        }
-        
-        System.out.println("Manual history (newest first)");
-        System.out.println("ID\tDate\t\tProduct\tName\tType\tQty\tbefore\tAfter");
-        StockTransaction current = top;
-        
-        while (current != null){
-            
-            int after;
-            
-            //calculate stock qty after transaction
-            if (current.transactionType.equals("IN")){
-                after = current.previousStock + current.quantity;
-            }else{
-                after = current.previousStock - current.quantity;
-            }
-            
-            //display
-            System.out.println(current.transactionID + "\t"
-                    + current.transactionDate + "\t"
-                    + current.product.productID + "\t"
-                    + current.product.productName + "\t"
-                    + current.transactionType + "\t"
-                    + current.quantity + "\t"
-                    + current.previousStock + "\t"
-                    + after);
-            
-            current = current.next;
-        }
+    if (isEmpty()) {
+        System.out.println("No manual transaction to undo");
+        return;
     }
+
+    System.out.println("\n\nManual history (newest first)");
+    System.out.println("-------------------------------------------------------------------------------");
+    System.out.printf("%-6s | %-12s | %-8s | %-20s | %-6s | %-5s | %-7s | %-7s%n",
+            "ID", "Date", "Product", "Name", "Type", "Qty", "Before", "After");
+    System.out.println("-------------------------------------------------------------------------------");
+
+    StockTransaction current = top;
+    while (current != null) {
+        int after = current.transactionType.equals("IN")
+                ? current.previousStock + current.quantity
+                : current.previousStock - current.quantity;
+
+        String prodId = (current.product != null && current.product.productID != null)
+                ? current.product.productID : "-";
+        String prodName = (current.product != null && current.product.productName != null)
+                ? current.product.productName : "-";
+
+        System.out.printf("%-6s | %-12s | %-8s | %-20s | %-6s | %-5d | %-7d | %-7d%n",
+                current.transactionID,
+                current.transactionDate,
+                prodId,
+                prodName,
+                current.transactionType,
+                current.quantity,
+                current.previousStock,
+                after);
+
+        current = current.next;
+    }
+}
 }

@@ -1,3 +1,4 @@
+
 public class RestockRequest {
     String requestID;
     Product product;

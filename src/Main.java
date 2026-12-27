@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class Main {
@@ -125,7 +126,7 @@ public class Main {
                     break;
 
                 default:
-                    System.out.println("Invalid option."); // type nombor selain 0-7
+                    System.out.println("Invalid option.\n"); // type nombor selain 0-7
             }
         } while (choice != 0); // looping selagi user tak enter 0 ye kawan kawan
 

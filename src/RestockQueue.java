@@ -1,3 +1,4 @@
+
 public class RestockQueue {
     RestockRequest front = null;
     RestockRequest rear = null;
@@ -53,13 +54,15 @@ public class RestockQueue {
             return;
         }
 
-        System.out.println("\n--- PENDING RESTOCK REQUESTS (OLDEST TO NEWEST) ---");
-        System.out.printf("%-10s %-10s %-20s %-18s %-8s %-12s %-10s\n",
+        System.out.println("\n--- PENDING RESTOCK REQUESTS (OLDEST TO NEWEST) ---\n");
+        System.out.println("-------------------------------------------------------------------------------");
+        System.out.printf("%-10s | %-10s | %-20s | %-18s | %-8s | %-12s | %-10s\n",
                 "Req ID", "Prod ID", "Product Name", "Supplier", "Qty", "Date", "Status");
+        System.out.println("-------------------------------------------------------------------------------");
 
         RestockRequest current = front;
         while (current != null) {
-            System.out.printf("%-10s %-10s %-20s %-18s %-8d %-12s %-10s\n",
+            System.out.printf("%-10s | %-10s | %-20s | %-18s | %-8d | %-12s | %-10s\n",
                     current.requestID,
                     current.product.productID,
                     current.product.productName,

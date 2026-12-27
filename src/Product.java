@@ -1,5 +1,5 @@
 //declare class Product
- public class Product { 
+class Product { 
 	
 	//declare VARIABLE dalam class product bro
 	String productID; 
@@ -21,7 +21,7 @@
 	this.stockQuantity = stockQuantity;
 	this.supplierName = supplierName;
 	this.next = null;
-}
+        }
 }
 
 

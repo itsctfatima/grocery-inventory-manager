@@ -1,3 +1,4 @@
+
 public class InventorySummary {
     
     public static void displaySummary(Product head) {

@@ -1,3 +1,4 @@
+
 public class StockTransaction {
     String transactionID;
     Product product;
