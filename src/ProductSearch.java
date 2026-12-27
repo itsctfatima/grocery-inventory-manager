@@ -1,7 +1,6 @@
-
 public class ProductSearch {
     
-    public static Product searchById(Product head, String id) {
+    public static ProductNode searchById(ProductNode head, String id) {
         if (head == null || id == null) {
             return null;
         }
@@ -11,7 +10,7 @@ public class ProductSearch {
             return null;
         }
         
-        Product curr = head;
+        ProductNode curr = head;
         while (curr != null) {
             if (curr.productID != null && curr.productID.trim().equalsIgnoreCase(target)){
                 return curr;
@@ -21,7 +20,7 @@ public class ProductSearch {
         return null;
     }
     
-    public static Product searchByName(Product head, String name) {
+    public static ProductNode searchByName(ProductNode head, String name) {
         if (head == null || name == null) {
             return null;
         }
@@ -29,7 +28,7 @@ public class ProductSearch {
         if (target.isEmpty()) {
             return null;
         }
-        Product curr = head;
+        ProductNode curr = head;
         while (curr != null) {
             if (curr.productName != null && curr.productName.trim().equalsIgnoreCase(target)) {
                 return curr;

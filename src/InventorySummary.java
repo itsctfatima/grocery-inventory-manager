@@ -1,7 +1,6 @@
-
 public class InventorySummary {
     
-    public static void displaySummary(Product head) {
+    public static void displaySummary(ProductNode head) {
         if (head == null) {
             System.out.println("\nInventory is empty.");
             return;
@@ -14,11 +13,11 @@ public class InventorySummary {
         int low = 0;
         int oos = 0;
         
-        Product curr = head;
-        Product maxP = curr;
-        Product minP = curr;
-        Product maxQty = curr;
-        Product minQty = curr;
+        ProductNode curr = head;
+        ProductNode maxP = curr;
+        ProductNode minP = curr;
+        ProductNode maxQty = curr;
+        ProductNode minQty = curr;
         
         while (curr != null) {
             total++;
@@ -61,7 +60,7 @@ public class InventorySummary {
     System.out.println("Out of Stock         : " + oos);
     System.out.println("--------------------------------------------");
     System.out.printf("Most Expensive        : %s (RM %.2f)%n", maxP.productName, maxP.price);
-    System.out.printf("cheapest              : %s (RM %.2f)%n", minP.productName, minP.price);
+    System.out.printf("Cheapest              : %s (RM %.2f)%n", minP.productName, minP.price);
     System.out.println("Highest Stock         : " + maxQty.productName + " (" + maxQty.stockQuantity + ")");
     System.out.println("Lowest Stock          : " + minQty.productName + " (" + minQty.stockQuantity + ")");
     System.out.println("============================================");

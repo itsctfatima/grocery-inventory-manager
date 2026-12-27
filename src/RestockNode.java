@@ -1,14 +1,14 @@
-
-public class RestockRequest {
+// Node class for the restock queue
+public class RestockNode {
     String requestID;
-    Product product;
+    ProductNode product;
     String supplierName;
     int requestQuantity;
     String requestDate;
     String status;
-    RestockRequest next;
+    RestockNode next;
 
-    public RestockRequest(String requestID, Product product, String supplierName, int requestQuantity, String requestDate, String status) {
+    public RestockNode(String requestID, ProductNode product, String supplierName, int requestQuantity, String requestDate, String status) {
         this.requestID = requestID;
         this.product = product;
         this.supplierName = supplierName;

@@ -1,14 +1,14 @@
-
-public class StockTransaction {
+// Node class for the stock transaction stack
+public class TransactionNode {
     String transactionID;
-    Product product;
+    ProductNode product;
     String transactionType;
     int quantity;
     int previousStock;
     String transactionDate;
-    StockTransaction next;
+    TransactionNode next;
     
-    public StockTransaction(String transactionID, Product product, String transactionType, int quantity, int previousStock, String transactionDate){
+    public TransactionNode(String transactionID, ProductNode product, String transactionType, int quantity, int previousStock, String transactionDate){
         this.transactionID = transactionID;
         this.product = product;
         this.transactionType = transactionType;

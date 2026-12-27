@@ -5,7 +5,7 @@
 public class ProductLinkedList {
 
 	//private so takboleh ditukar oleh pihak unauthorized
-	private Product head;
+	private ProductNode head;
 
 	// constructor: List kosong
 	public ProductLinkedList(){
@@ -13,12 +13,12 @@ public class ProductLinkedList {
 	}
 
 	//return head for modul lain
-	public Product getHead() {
+	public ProductNode getHead() {
 		return head;
 	}
 
 	//1. Add product at the end of the list (AFTER SUCCESS)
-	public boolean addProduct(Product p){
+	public boolean addProduct(ProductNode p){
 		if (p == null){
 			return false;
 		}
@@ -54,7 +54,7 @@ public class ProductLinkedList {
 		}
 
 		
-		Product current = head;
+		ProductNode current = head;
 
 		//bila list dah ada and masih ada number, dia akan jadi current.next
 		while (current.next != null) {
@@ -77,7 +77,7 @@ public class ProductLinkedList {
 
 		printHeader(); //ada function dia kat bawah
 
-		Product current = head;
+		ProductNode current = head;
 		while (current != null) {
 			printRow(current); // cetak je selagi ada node
 			current = current.next; // go to next mode sampaii habis
@@ -95,7 +95,7 @@ public class ProductLinkedList {
 		}
 		
 		// cari targeted product
-		Product target = findById(id);
+		ProductNode target = findById(id);
 		if (target == null){
 			return false;
 		}
@@ -109,54 +109,51 @@ public class ProductLinkedList {
 
 	}
 
-
+        
 	//padam node based on id
 	public boolean deleteProduct(String id) {
-		if (isBlank(id) || head == null) {
-			return false;
-		}
+    		if (isBlank(id) || head == null) {
+       	 		return false;
+    		}
 
-		String targetId = id.trim();
+    	String targetId = id.trim();
 
-		//case: nod yang nak dipadam tu adalah head
-		if (head.productID.equalsIgnoreCase(targetId)){
-			head = head.next; // tukar head kepada next node
-		}
-		
-		Product prev = head;
-		Product current = head.next;
-		while (current != null) {
-			if (current.productID.equalsIgnoreCase(targetId)) {
-				prev.next = current.next;
-				return true;
-			}
+    		// Case: nod yang nak dipadam ialah head
+    		if (head.productID != null && head.productID.equalsIgnoreCase(targetId)) {
+        		head = head.next;
+        		return true;
+    		}
 
-		prev = current;
-		current = current.next;
-		}
-		
-		return false; // id not found
+    	ProductNode prev = head;
+    	ProductNode current = head.next;
+    	while (current != null) {
+        	if (current.productID != null && current.productID.equalsIgnoreCase(targetId)) {
+            		prev.next = current.next;
+            	return true;
+        	}
+        	prev = current;
+        	current = current.next;
+    	}
+
+    		return false; // id not found
 	}
 
-
-	// cari product dengan reuse method from Syawal
-	public Product findById(String id) {
+        // cari product dengan reuse method ProductSearch
+	public ProductNode findById(String id) {
 		if (isBlank(id) || head == null) {
 			return null;
 		}
 		return ProductSearch.searchById(head, id.trim());
 	}
-
-
+        
 	// Layout header so that all keluar sama
 	public static void printHeader() {
-                System.out.println("-------------------------------------------------------------------------------------------------------");
-		System.out.printf(" %-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
-		System.out.println("-------------------------------------------------------------------------------------------------------");
+		System.out.printf("\n %-8s | %-22s | %-15s | %10s | %5s | %-18s%n", "ID", "Name", "Category", "Price (RM)", "Stock", "Supplier");
+					System.out.println("-------------------------------------------------------------------------------------------------------\n");
 	}
 
 	//print all so that semua keluar 
-	public static void printRow(Product p){
+	public static void printRow(ProductNode p){
 		if (p == null){
 			return;
 		}

@@ -1,4 +1,3 @@
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -11,7 +10,7 @@ public class StockManager {
     private final StockStack stack;
     private long nextID = 1;
     //we set the date format and will reject invalid dates
-    static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT). withResolverStyle(ResolverStyle.STRICT);
+    static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d/M/uuuu", Locale.ROOT). withResolverStyle(ResolverStyle.STRICT);
 
     //create inventory and stack
     public StockManager(ProductLinkedList inventory, StockStack stack){
@@ -20,7 +19,7 @@ public class StockManager {
     }
     
     //validate
-    private Product checkInput(String id, int qty, String date){
+    private ProductNode checkInput(String id, int qty, String date){
         if (id == null || id.trim().isEmpty() || qty <= 0 || date == null){
             return null;
         }
@@ -35,16 +34,16 @@ public class StockManager {
     }
     
     //record transaction before updating stock quantity
-    private void recordTransaction(Product p, String type, int qty, String date) {
+    private void recordTransaction(ProductNode p, String type, int qty, String date) {
         String code = String.format(Locale.ROOT, "T%03d", nextID);
-        StockTransaction transaction = new StockTransaction(code, p, type, qty, p.stockQuantity, date);
+        TransactionNode transaction = new TransactionNode(code, p, type, qty, p.stockQuantity, date);
         stack.push(transaction);
         nextID++;
     }
 
     //increase product stock quantiti
     public boolean stockIn(String id, int qty, String date){
-        Product p = checkInput(id, qty, date);
+        ProductNode p = checkInput(id, qty, date);
         if (p == null){
             return false;
         }
@@ -61,7 +60,7 @@ public class StockManager {
 
     //decrease product stock quantity
     public boolean stockOut(String id, int qty, String date){
-        Product p = checkInput(id, qty, date);
+        ProductNode p = checkInput(id, qty, date);
         
         if (p == null || qty > p.stockQuantity) {
             return false;
@@ -74,13 +73,13 @@ public class StockManager {
 
     //undo the latest manual stock transaction
     public boolean undoTransaction(){
-        StockTransaction latest = stack.peek();
+        TransactionNode latest = stack.peek();
         if (latest == null){
             return false;
         }
         
         //only the manual change..keep any restock later
-        Product p = latest.product;
+        ProductNode p = latest.product;
         int qty = latest.quantity;
         
         if ("IN".equals(latest.transactionType)){

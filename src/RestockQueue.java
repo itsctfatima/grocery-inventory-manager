@@ -1,9 +1,8 @@
-
 public class RestockQueue {
-    RestockRequest front = null;
-    RestockRequest rear = null;
+    RestockNode front = null;
+    RestockNode rear = null;
 
-    public void enqueue(String requestID, Product product, String supplierName, int requestQuantity, String requestDate) {
+    public void enqueue(String requestID, ProductNode product, String supplierName, int requestQuantity, String requestDate) {
         if (product == null) {
             System.out.println("Product not found.");
             return;
@@ -13,7 +12,7 @@ public class RestockQueue {
             return;
         }
 
-        RestockRequest newNode = new RestockRequest(requestID, product, supplierName, requestQuantity, requestDate, "Pending");
+        RestockNode newNode = new RestockNode(requestID, product, supplierName, requestQuantity, requestDate, "Pending");
 
         if (rear == null) {
             front = newNode;
@@ -31,7 +30,7 @@ public class RestockQueue {
             return;
         }
 
-        RestockRequest processed = front;
+        RestockNode processed = front;
         processed.product.stockQuantity += processed.requestQuantity;
         processed.status = "Processed";
 
@@ -54,15 +53,13 @@ public class RestockQueue {
             return;
         }
 
-        System.out.println("\n--- PENDING RESTOCK REQUESTS (OLDEST TO NEWEST) ---\n");
-        System.out.println("-------------------------------------------------------------------------------");
-        System.out.printf("%-10s | %-10s | %-20s | %-18s | %-8s | %-12s | %-10s\n",
+        System.out.println("\n--- PENDING RESTOCK REQUESTS (OLDEST TO NEWEST) ---");
+        System.out.printf("%-10s %-10s %-20s %-18s %-8s %-12s %-10s\n",
                 "Req ID", "Prod ID", "Product Name", "Supplier", "Qty", "Date", "Status");
-        System.out.println("-------------------------------------------------------------------------------");
 
-        RestockRequest current = front;
+        RestockNode current = front;
         while (current != null) {
-            System.out.printf("%-10s | %-10s | %-20s | %-18s | %-8d | %-12s | %-10s\n",
+            System.out.printf("%-10s %-10s %-20s %-18s %-8d %-12s %-10s\n",
                     current.requestID,
                     current.product.productID,
                     current.product.productName,
@@ -74,7 +71,7 @@ public class RestockQueue {
         }
     }
 
-    public void displayLowStockProducts(Product head) {
+    public void displayLowStockProducts(ProductNode head) {
         System.out.println("\n--- LOW-STOCK PRODUCTS (5 UNITS OR FEWER) ---");
         if (head == null) {
             System.out.println("No products in inventory.");
@@ -82,7 +79,7 @@ public class RestockQueue {
         }
 
         ProductLinkedList.printHeader();
-        Product current = head;
+        ProductNode current = head;
         boolean found = false;
         while (current != null) {
             if (current.stockQuantity <= 5) {
@@ -98,13 +95,19 @@ public class RestockQueue {
     }
 
     public boolean hasPendingRequest(String productID) {
-        RestockRequest current = front;
-        while (current != null) {
-            if (current.product.productID.equalsIgnoreCase(productID)) {
-                return true;
-            }
-            current = current.next;
-        }
+    if (productID == null || productID.trim().isEmpty()) {
         return false;
     }
+
+    String target = productID.trim();
+    RestockNode current = front;
+    while (current != null) {
+        if (current.product != null && current.product.productID != null
+                && current.product.productID.equalsIgnoreCase(target)) {
+            return true;
+        }
+        current = current.next;
+    }
+    return false;
+}
 }
